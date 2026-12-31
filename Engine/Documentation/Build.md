@@ -80,3 +80,41 @@ snapshot. A failed check or query returns a nonzero exit code.
 
 Substitute `Clang` or `Release` to run the other builds. If PowerShell cannot
 find CMake, try the x64 Native Tools Command Prompt for Visual Studio 2026.
+
+## Window lifecycle diagnostic
+
+CMake looks for a Windows x64 SDL3 development package (3.2 or later).
+If you already have one, set `$env:SDL3_ROOT` to its installation prefix
+before the first configuration. To switch a configured build to another
+package, set `SDL3_DIR` to the directory containing `SDL3Config.cmake` in
+each CMake build tree.
+
+If you need a package, extract the pinned official SDL 3.2.30 VC archive
+under `Engine/Saved`. From the repository root in PowerShell:
+
+```powershell
+$package = New-Item -ItemType Directory -Force .\Engine\Saved\SDL3
+$archive = Join-Path $package.FullName 'SDL3-devel-3.2.30-VC.zip'
+Invoke-WebRequest 'https://github.com/libsdl-org/SDL/releases/download/release-3.2.30/SDL3-devel-3.2.30-VC.zip' -OutFile $archive
+Expand-Archive -LiteralPath $archive -DestinationPath $package.FullName
+pwsh -NoProfile -File .\Tools\Build.ps1 -All
+```
+
+The archive includes headers, a CMake config, and the x64 import library
+and DLL. The build copies the shared SDL runtime beside each executable.
+If CMake cannot find SDL3, it reports that `WindowLifecycle` is unavailable
+and still builds `HostTopology`.
+
+```powershell
+.\Engine\Binaries\Win64\MSVC\Debug\WindowLifecycle.exe
+$LASTEXITCODE
+.\Engine\Binaries\Win64\MSVC\Debug\WindowLifecycle.exe --fail-create
+$LASTEXITCODE
+```
+
+In the normal run, drag a window edge, switch to another app and back,
+minimise and restore from the taskbar, then close with the title-bar X.
+If a second monitor is available, move the window onto it and check the
+display ID and scale. The console prints each observed transition. A clean
+close returns 0. The controlled failure requests a modal window without a
+parent and should report the original SDL creation error and exit 1.

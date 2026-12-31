@@ -4,13 +4,14 @@
 # Created: 2026-12-31
 # Modified: 2026-12-31
 # Copyright: © 2026 Coding Custard Studios
-# SHA-256: 7122592693ef8f934cbdd526e24e4b7b9637b4a17a385b418fc9638e6bcfb65a
+# SHA-256: fb38a988713e8337c6226ffa2ceaa4a52f2d5be2b1ac1eaa5aad7d2188186710
 # --- End Custard Engine header ---
 
 # CMake reads this file when Nigel configures the project in Visual Studio
 # or PowerShell. It sets the compiler rules shared by all future engine
 # targets. CMakePresets.json selects the toolchain and build directory.
-# HostTopology compiles the Platform query into a standalone diagnostic.
+# HostTopology and WindowLifecycle build standalone Platform diagnostics.
+# Only WindowLifecycle needs a local SDL3 development package.
 cmake_minimum_required(VERSION 4.2)
 project(CustardEngine LANGUAGES CXX)
 
@@ -40,3 +41,30 @@ add_executable(HostTopology
     Engine/Source/Platform/TopologyRecords.h
 )
 target_include_directories(HostTopology PRIVATE Engine/Source)
+
+# Honour an existing CMake package first. The final search path is the
+# pinned VC development archive extracted locally as described in Build.md.
+find_package(SDL3 3.2 CONFIG QUIET
+    PATHS "${CMAKE_CURRENT_SOURCE_DIR}/Engine/Saved/SDL3/SDL3-3.2.30/cmake"
+)
+if(SDL3_FOUND AND TARGET SDL3::SDL3)
+    message(STATUS "WindowLifecycle uses SDL ${SDL3_VERSION} from ${SDL3_DIR}")
+    add_executable(WindowLifecycle
+        Engine/Programs/WindowLifecycle.cpp
+        Engine/Source/Platform/Window.cpp
+        Engine/Source/Platform/Window.h
+    )
+    target_include_directories(WindowLifecycle PRIVATE Engine/Source)
+    target_link_libraries(WindowLifecycle PRIVATE SDL3::SDL3)
+    get_target_property(sdl_type SDL3::SDL3 TYPE)
+    if(sdl_type STREQUAL "SHARED_LIBRARY")
+        # The imported target selects the runtime that matches the link library.
+        add_custom_command(TARGET WindowLifecycle POST_BUILD
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                "$<TARGET_FILE:SDL3::SDL3>" "$<TARGET_FILE_DIR:WindowLifecycle>"
+            VERBATIM
+        )
+    endif()
+else()
+    message(WARNING "WindowLifecycle is unavailable. Supply the Windows x64 SDL3 development package from Engine/Documentation/Build.md. HostTopology is available.")
+endif()
