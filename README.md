@@ -25,6 +25,7 @@ Studio. The solution is generated, not a file to edit or commit.
 | `Engine/Config` | Shared engine defaults. |
 | `Engine/Content` | Assets supplied with the engine. |
 | `Engine/Documentation` | Build guide, handoff and system notes. |
+| `Engine/Logs` | Local [C_Log](Engine/Documentation/Logging.md) files, created at runtime and ignored by Git. |
 | `Engine/Plugins` | Optional engine extensions. |
 | `Engine/Programs` | Standalone engine utilities. |
 | `Engine/Saved` | Local logs, caches and generated CMake projects. |

@@ -4,14 +4,15 @@
 # Created: 2026-12-31
 # Modified: 2026-12-31
 # Copyright: © 2026 Coding Custard Studios
-# SHA-256: 3599d11f00bf450ba133fc4f095a2a0c2c09fd85b332d88dc342e00711b59ebc
+# SHA-256: 0c63a7d87073dc9a6d2b3cbc4fa44a79f5b2ad3c92c52453e7f95e9a3f850d67
 # --- End Custard Engine header ---
 
-# Git reads this at the repo root. Keep local builds, runtime data and
+# Git reads this at the repo root. Keep local builds, runtime logs and
 # IDE settings out of source control. Preserve the two empty directories
 # in a clean checkout and keep Engine/Build for checked-in build inputs.
 /Engine/Binaries/*
 !/Engine/Binaries/.gitkeep
+/Engine/Logs/
 /Engine/Saved/*
 !/Engine/Saved/.gitkeep
 /CustardEngine.slnx

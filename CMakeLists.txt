@@ -4,14 +4,14 @@
 # Created: 2026-12-31
 # Modified: 2026-12-31
 # Copyright: © 2026 Coding Custard Studios
-# SHA-256: fb38a988713e8337c6226ffa2ceaa4a52f2d5be2b1ac1eaa5aad7d2188186710
+# SHA-256: 16079eae464c0a21884dcb3420ea5c618c30a384baab64b9e64ba666e0445117
 # --- End Custard Engine header ---
 
 # CMake reads this file when Nigel configures the project in Visual Studio
 # or PowerShell. It sets the compiler rules shared by all future engine
 # targets. CMakePresets.json selects the toolchain and build directory.
-# HostTopology and WindowLifecycle build standalone Platform diagnostics.
-# Only WindowLifecycle needs a local SDL3 development package.
+# HostTopology, LogDiagnostic and WindowLifecycle build standalone engine
+# diagnostics. Only WindowLifecycle needs a local SDL3 development package.
 cmake_minimum_required(VERSION 4.2)
 project(CustardEngine LANGUAGES CXX)
 
@@ -41,6 +41,16 @@ add_executable(HostTopology
     Engine/Source/Platform/TopologyRecords.h
 )
 target_include_directories(HostTopology PRIVATE Engine/Source)
+
+add_executable(LogDiagnostic
+    Engine/Programs/LogDiagnostic.cpp
+    Engine/Source/Core/C_Log.cpp
+    Engine/Source/Core/C_Log.h
+    Engine/Source/Platform/LogOutput.cpp
+    Engine/Source/Platform/LogOutput.h
+)
+target_include_directories(LogDiagnostic PRIVATE Engine/Source)
+target_compile_definitions(LogDiagnostic PRIVATE "$<$<CONFIG:Debug>:CUSTARD_DEBUG_LOGS>")
 
 # Honour an existing CMake package first. The final search path is the
 # pinned VC development archive extracted locally as described in Build.md.

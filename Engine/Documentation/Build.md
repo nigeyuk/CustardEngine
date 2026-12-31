@@ -118,3 +118,28 @@ If a second monitor is available, move the window onto it and check the
 display ID and scale. The console prints each observed transition. A clean
 close returns 0. The controlled failure requests a modal window without a
 parent and should report the original SDL creation error and exit 1.
+
+## Standalone logger diagnostic
+
+Build all four configurations, then run the console diagnostic with an
+absolute engine root. SDL3 is optional for this target.
+
+```powershell
+pwsh -NoProfile -File .\Tools\Build.ps1 -All
+$engineRoot = (Resolve-Path .\Engine).Path
+.\Engine\Binaries\Win64\MSVC\Debug\LogDiagnostic.exe -EngineRoot $engineRoot
+$LASTEXITCODE
+```
+
+Substitute `Release` or `Clang` for the other configurations. From another
+working directory, use the absolute executable path and the same
+`-EngineRoot` value.
+
+The diagnostic prints the actual paths under `Engine/Logs` and reads them
+back to verify sequence order, producer IDs, severity, category, context
+and source location. It reports memory usage, block reuse, filtering and
+loss counters. Two emergency lines on stderr are expected during its
+controlled saturation test. The failed-open case uses the actual
+filesystem. The writer failure is injected. Exit 0 means the checks
+passed, including the expected failures. See the [logging design](Logging.md)
+for the queue budget and the scope of the Fatal wait deadline.

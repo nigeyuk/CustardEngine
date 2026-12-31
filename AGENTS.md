@@ -36,9 +36,10 @@ logs, caches or binaries.
 - Work on the requested slice only. Before a substantial change, explain the
   intended behaviour and which files will change. Prefer a short, traceable
   call sequence over a framework, class hierarchy or generic abstraction.
-- Start with Platform for OS and SDL3 calls, and Core for shared facilities
-  such as logging. Keep dependencies pointing down: Platform must not need
-  Core to report an error. Let the startup code pass the error to the logger.
+- Start with Platform for OS and SDL3 calls. **C_Log belongs to Core** and
+  uses Platform for native file and console output. Follow the
+  [logging design](Engine/Documentation/Logging.md). Platform services return
+  typed errors to their callers and never depend on Core to report an error.
 - Use clear names and automatic resource cleanup. Make it easy to see who
   owns a resource and what happens when startup stops halfway through.
 - Add a useful diagnostic with each feature. Check a real failure path as
