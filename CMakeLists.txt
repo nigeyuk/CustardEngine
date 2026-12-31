@@ -1,0 +1,42 @@
+# --- Custard Engine header v1 ---
+# File: CMakeLists.txt
+# Author: Nigel
+# Created: 2026-12-31
+# Modified: 2026-12-31
+# Copyright: © 2026 Coding Custard Studios
+# SHA-256: 7122592693ef8f934cbdd526e24e4b7b9637b4a17a385b418fc9638e6bcfb65a
+# --- End Custard Engine header ---
+
+# CMake reads this file when Nigel configures the project in Visual Studio
+# or PowerShell. It sets the compiler rules shared by all future engine
+# targets. CMakePresets.json selects the toolchain and build directory.
+# HostTopology compiles the Platform query into a standalone diagnostic.
+cmake_minimum_required(VERSION 4.2)
+project(CustardEngine LANGUAGES CXX)
+
+# Require C++20 rather than silently falling back to an older standard.
+# Keep compiler-specific language extensions off for our own targets.
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Keep executables, DLLs and linker symbols together. The compiler and
+# configuration prevent an MSVC build from overwriting a Clang build.
+# CMake's generated projects and caches stay under Engine/Saved/CMake.
+set(CUSTARD_BINARIES "${CMAKE_CURRENT_SOURCE_DIR}/Engine/Binaries/Win64/${CMAKE_CXX_COMPILER_ID}/$<CONFIG>")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CUSTARD_BINARIES}")
+set(CMAKE_PDB_OUTPUT_DIRECTORY "${CUSTARD_BINARIES}")
+
+# Embed Debug symbols in object files (/Z7). The default /Zi failed with
+# C1902 here. The linker still builds a PDB for Visual Studio breakpoints.
+if(MSVC)
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug>:Embedded>")
+endif()
+
+add_executable(HostTopology
+    Engine/Programs/HostTopology.cpp
+    Engine/Source/Platform/HostInfo.cpp
+    Engine/Source/Platform/HostInfo.h
+    Engine/Source/Platform/TopologyRecords.h
+)
+target_include_directories(HostTopology PRIVATE Engine/Source)

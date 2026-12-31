@@ -1,0 +1,19 @@
+# --- Custard Engine header v1 ---
+# File: .gitignore
+# Author: Nigel
+# Created: 2026-12-31
+# Modified: 2026-12-31
+# Copyright: © 2026 Coding Custard Studios
+# SHA-256: 3599d11f00bf450ba133fc4f095a2a0c2c09fd85b332d88dc342e00711b59ebc
+# --- End Custard Engine header ---
+
+# Git reads this at the repo root. Keep local builds, runtime data and
+# IDE settings out of source control. Preserve the two empty directories
+# in a clean checkout and keep Engine/Build for checked-in build inputs.
+/Engine/Binaries/*
+!/Engine/Binaries/.gitkeep
+/Engine/Saved/*
+!/Engine/Saved/.gitkeep
+/CustardEngine.slnx
+/.vs/
+/CMakeUserPresets.json

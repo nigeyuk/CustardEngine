@@ -1,0 +1,31 @@
+# --- Custard Engine header v1 ---
+# File: .gitattributes
+# Author: Nigel
+# Created: 2026-12-31
+# Modified: 2026-12-31
+# Copyright: © 2026 Coding Custard Studios
+# SHA-256: 37a7a9aa68a44159c2e74c901f816719009da38cc84f4575acccef6011c6265a
+# --- End Custard Engine header ---
+
+# Git reads these rules when staging or checking out files. Preserve the
+# bytes of formats handled by Tools/Update-Headers.ps1 because its SHA-256
+# checksum includes the original line endings.
+.gitignore -text
+.gitattributes -text
+CMakeLists.txt -text
+*.cmake -text
+*.ps1 -text
+*.psm1 -text
+*.c -text
+*.cc -text
+*.cpp -text
+*.cxx -text
+*.h -text
+*.hh -text
+*.hpp -text
+*.hxx -text
+*.inl -text
+*.ipp -text
+*.ixx -text
+*.hlsl -text
+*.hlsli -text

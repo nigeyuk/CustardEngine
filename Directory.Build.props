@@ -1,0 +1,9 @@
+<Project>
+  <!-- MSBuild reads this when opening the root solution. The two CMake
+       utility projects have no executable, so keep their working folders
+       beside the generated projects instead of creating x64 at the root.
+       CMakeLists.txt still controls the output of real engine targets. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'ZERO_CHECK' Or '$(MSBuildProjectName)' == 'ALL_BUILD'">
+    <OutDir>$(MSBuildThisFileDirectory)Engine\Saved\CMake\MSVC\$(Platform)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+</Project>
