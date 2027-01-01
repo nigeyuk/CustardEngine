@@ -2,12 +2,12 @@
 # File: Tools/Install-CodexTab.ps1
 # Author: Nigel
 # Created: 2026-12-31
-# Modified: 2026-12-31
+# Modified: 2027-01-01
 # Copyright: © 2026 Coding Custard Studios
-# SHA-256: 6a6a313c92874bd6c22fb4f94701bf3b7bca6bf7271814258c12b49509417200
+# SHA-256: a9953ea9d08736bcb7c45d6b684aa6dd3c05554d5dd0e27203f7767cc3665444
 # --- End Custard Engine header ---
 
-# Nigel runs this once from PowerShell to add a Custard Engine tab to the
+# Run this script once from PowerShell to add a Custard Engine tab to the
 # Windows Terminal menu. Terminal reads the profile and starts the local
 # Codex CLI in this checkout. Nothing here runs during a build or changes
 # the default Terminal profile, Codex configuration or engine runtime.

@@ -2,12 +2,12 @@
 # File: Tools/Build.ps1
 # Author: Nigel
 # Created: 2026-12-31
-# Modified: 2026-12-31
+# Modified: 2027-01-01
 # Copyright: © 2026 Coding Custard Studios
-# SHA-256: d53d083dd271b6c39f85003002526e1a8bfa5de5366eb702bf8d32611e1dd72c
+# SHA-256: 8b8c5551646346793df0729616144e9a7793e21c1b0ec02a6a177177d88b2a4a
 # --- End Custard Engine header ---
 
-# Nigel or Codex runs this from PowerShell to configure and build Custard.
+# Run this script from PowerShell to configure and build Custard.
 # The menu redraws on a clear screen after successful builds. CMakePresets.json owns
 # the build settings, and CMakeLists.txt defines what actually gets built.
 # The script never deletes a build directory or changes your global PATH.

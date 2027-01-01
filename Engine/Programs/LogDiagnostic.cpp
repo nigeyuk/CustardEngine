@@ -2,12 +2,12 @@
 // File: Engine/Programs/LogDiagnostic.cpp
 // Author: Nigel
 // Created: 2026-12-31
-// Modified: 2026-12-31
+// Modified: 2027-01-01
 // Copyright: © 2026 Coding Custard Studios
-// SHA-256: 68750e0a34e55a50d91fb501a14e44f4764c318da8f3d42ac2587ba6070268ef
+// SHA-256: 6cb9cbf3195e9e0743abb1e0b94e079ef5599367719a397366be7e961d9df5b3
 // --- End Custard Engine header ---
 
-// Nigel runs this console program with an explicit engine root. It owns
+// Run LogDiagnostic.exe with an explicit engine root. It owns
 // the Core logger, drives producer and writer failure cases, then reads the
 // files back to check admission order and content. Status goes straight to
 // Platform's console path so logger failures cannot recurse.

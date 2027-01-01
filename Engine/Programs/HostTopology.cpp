@@ -2,12 +2,12 @@
 // File: Engine/Programs/HostTopology.cpp
 // Author: Nigel
 // Created: 2026-12-31
-// Modified: 2026-12-31
+// Modified: 2027-01-01
 // Copyright: © 2026 Coding Custard Studios
-// SHA-256: f0569c5cf090d504f0d9e029d6902a10efc989289e7ddac5852a8157eed0d727
+// SHA-256: 63040bd0e9686a7a446bb9cf6e92db840ec61e24ac24c8001c4948da1da7b364
 // --- End Custard Engine header ---
 
-// Nigel runs this console diagnostic to check Platform independently of
+// Run HostTopology.exe to check Platform independently of
 // engine startup. It sends a truncated record to the core counter, then
 // queries Windows through Platform. A failed check sets a nonzero exit code.
 #include "Platform/HostInfo.h"

@@ -2,12 +2,12 @@
 # File: Tools/Install-BuildTab.ps1
 # Author: Nigel
 # Created: 2026-12-31
-# Modified: 2026-12-31
+# Modified: 2027-01-01
 # Copyright: © 2026 Coding Custard Studios
-# SHA-256: 12df7d2870e3335ca2cccc3c8265a32eeeab187b71e601fd38f694c006673b98
+# SHA-256: d4501d3a403835615b00ff5ecd677aefd4a61fb33ad230ece0545f97703234df
 # --- End Custard Engine header ---
 
-# Nigel runs this once to add the build menu to Windows Terminal. The new
+# Run this script once to add the build menu to Windows Terminal. The new
 # profile starts PowerShell 7 in this checkout and calls Tools/Build.ps1.
 # It leaves the shell open for reading build output and running the menu
 # again. It never edits the Codex profile or Terminal's settings.json.

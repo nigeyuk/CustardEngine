@@ -2,12 +2,12 @@
 # File: Tools/Update-Headers.ps1
 # Author: Nigel
 # Created: 2026-12-31
-# Modified: 2026-12-31
+# Modified: 2027-01-01
 # Copyright: © 2026 Coding Custard Studios
-# SHA-256: 327028e673129e0ac3ce580de79ffffe3868276eb4811cd168700ea0237fbcfa
+# SHA-256: 9b11ace6a09499177cad938721d2798282cfc2ebb4bfc15f8554659360da3fbc
 # --- End Custard Engine header ---
 
-# Nigel runs this from PowerShell to preview, apply or check Custard's file
+# Run this script from PowerShell to preview, apply or check Custard's file
 # headers. Git supplies the file list. The script handles the metadata only:
 # the introduction and all the code below it belong to the file's author.
 # It does not run during a build, stage files or touch engine runtime state.

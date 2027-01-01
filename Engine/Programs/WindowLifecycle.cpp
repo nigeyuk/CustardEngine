@@ -2,12 +2,12 @@
 // File: Engine/Programs/WindowLifecycle.cpp
 // Author: Nigel
 // Created: 2026-12-31
-// Modified: 2026-12-31
+// Modified: 2027-01-01
 // Copyright: © 2026 Coding Custard Studios
-// SHA-256: 28d71ff5699fe52681328a793af87021378bdb1298fa72a2b5e24b5cb5ef12ab
+// SHA-256: ee14607de9d86c7915617b012436ae9b48f581f73b76c175d42da485830d8cd1
 // --- End Custard Engine header ---
 
-// Nigel runs this standalone console program to inspect a single SDL window.
+// Run WindowLifecycle.exe to inspect a single SDL window.
 // It requests a solid background through Platform and prints window changes
 // and completed repaints. Leaving scope releases the Platform window.
 #include "Platform/Window.h"
